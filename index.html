@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧家庭儀表板</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+</head>
+<body>
+    <div id="dashboard">
+        <header>
+            <div class="header-content">
+                <h1>🏠 智慧家庭儀表板</h1>
+                <div class="header-time">
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <!-- 家電狀態區塊 -->
+            <section id="appliance-status" class="card appliance-section">
+                <h2>家電狀態</h2>
+                <div class="appliance-grid">
+                    <div class="appliance-item">
+                        <div class="appliance-icon">❄️</div>
+                        <div class="appliance-info">
+                            <span class="appliance-name">冷氣</span>
+                            <span class="appliance-toggle" data-appliance="air-conditioner" onclick="toggleAppliance(this)">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">開啟</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="appliance-item">
+                        <div class="appliance-icon">💡</div>
+                        <div class="appliance-info">
+                            <span class="appliance-name">燈</span>
+                            <span class="appliance-toggle" data-appliance="light" onclick="toggleAppliance(this)">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">開啟</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="appliance-item">
+                        <div class="appliance-icon">📺</div>
+                        <div class="appliance-info">
+                            <span class="appliance-name">電視</span>
+                            <span class="appliance-toggle" data-appliance="tv" onclick="toggleAppliance(this)">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">關閉</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="appliance-item">
+                        <div class="appliance-icon">🧊</div>
+                        <div class="appliance-info">
+                            <span class="appliance-name">冰箱</span>
+                            <span class="appliance-toggle" data-appliance="fridge" onclick="toggleAppliance(this)">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">開啟</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 用電量區塊 -->
+            <section id="electricity-usage" class="card usage-section">
+                <div class="section-header">
+                    <h2>用電量分析</h2>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-type="week">本週</button>
+                        <button class="toggle-btn" data-type="month">本月</button>
+                    </div>
+                </div>
+                <div id="usage-chart" class="chart-container"></div>
+                <div class="usage-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">平均用電</span>
+                        <span class="stat-value" id="avg-usage">0 kWh</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">最高用電</span>
+                        <span class="stat-value" id="max-usage">0 kWh</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">最低用電</span>
+                        <span class="stat-value" id="min-usage">0 kWh</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 一天中最高用電時段 -->
+            <section id="peak-usage" class="card peak-section">
+                <h2>一天中最高用電時段</h2>
+                <div class="peak-info">
+                    <div class="peak-time-display">
+                        <span class="peak-time-value" id="peak-time">下午 2:00 - 3:00</span>
+                    </div>
+                    <div id="hourly-chart" class="chart-container"></div>
+                </div>
+            </section>
+
+            <!-- 目前耗電量最高的家電 -->
+            <section id="highest-appliance" class="card highest-section">
+                <h2>耗電量最高的家電</h2>
+                <div class="highest-appliance-display">
+                    <div class="appliance-rank">
+                        <div class="rank-item rank-1">
+                            <span class="rank-medal">🥇</span>
+                            <span class="rank-name" id="rank-1-name">冰箱</span>
+                            <span class="rank-value" id="rank-1-value">450W</span>
+                        </div>
+                        <div class="rank-item rank-2">
+                            <span class="rank-medal">🥈</span>
+                            <span class="rank-name" id="rank-2-name">冷氣</span>
+                            <span class="rank-value" id="rank-2-value">380W</span>
+                        </div>
+                        <div class="rank-item rank-3">
+                            <span class="rank-medal">🥉</span>
+                            <span class="rank-name" id="rank-3-name">電視</span>
+                            <span class="rank-value" id="rank-3-value">120W</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
